@@ -1,48 +1,48 @@
-## Step 4: Add Action Metadata
+## Step 4: 액션 메타데이터 추가하기
 
-Great work! :tada: You've successfully bundled your Dad Jokes GitHub Action into a single file.
+잘했습니다! :tada: Dad Jokes GitHub Action을 단일 파일로 성공적으로 번들링했습니다.
 
-Now it's time to create the **action metadata file** - this special file tells GitHub exactly how to use your action when someone includes it in their workflow!
+이제 **액션 메타데이터 파일**을 만들 차례입니다 - 이 특별한 파일은 누군가 워크플로우에 여러분의 액션을 포함할 때 GitHub에 정확한 사용 방법을 알려줍니다!
 
-### 📖 Theory: Action Metadata
+### 📖 이론: 액션 메타데이터
 
-Every GitHub Action requires a metadata file that defines how the action should be executed and what parameters it accepts.
+모든 GitHub Action에는 액션의 실행 방식과 허용하는 매개변수를 정의하는 메타데이터 파일이 필요합니다.
 
-#### Metadata File Requirements
+#### 메타데이터 파일 요구사항
 
-The metadata file has specific requirements:
+메타데이터 파일에는 특정 요구사항이 있습니다:
 
-- **Filename**: Must be `action.yml`
-- **Required for**: All actions types - JavaScript, [Docker container](https://docs.github.com/en/actions/tutorials/use-containerized-services/create-a-docker-container-action), and [composite action](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action)
-- **Format**: Written in YAML syntax
+- **파일명**: 반드시 `action.yml`이어야 합니다
+- **필수 대상**: JavaScript, [Docker 컨테이너](https://docs.github.com/en/actions/tutorials/use-containerized-services/create-a-docker-container-action), [합성 액션](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action) 등 모든 액션 유형
+- **형식**: YAML 구문으로 작성
 
-#### Core Metadata Parameters
+#### 핵심 메타데이터 매개변수
 
-| Parameter         | Description                                                    | Required |
-| ----------------- | -------------------------------------------------------------- | :------: |
-| **`name`**        | The name of your action.                                       |    ✅    |
-| **`description`** | A short description of what your action does.                  |    ✅    |
-| **`author`**      | The name of the action's author.                               |    ○     |
-| **`inputs`**      | Data that the action expects to receive.                       |    ○     |
-| **`outputs`**     | Data that downstream steps in the workflow can use             |    ○     |
-| **`runs`**        | Tells GitHub how to execute your action.                       |    ✅    |
-| **`branding`**    | Color and icon for your action in GitHub Marketplace.          |    ○     |
+| 매개변수 | 설명 | 필수 |
+| --- | --- | :---: |
+| **`name`** | 액션의 이름 | ✅ |
+| **`description`** | 액션이 하는 일에 대한 간단한 설명 | ✅ |
+| **`author`** | 액션 작성자의 이름 | ○ |
+| **`inputs`** | 액션이 받을 데이터 | ○ |
+| **`outputs`** | 워크플로우의 하위 단계에서 사용할 수 있는 데이터 | ○ |
+| **`runs`** | GitHub에 액션 실행 방법을 알려줌 | ✅ |
+| **`branding`** | GitHub Marketplace에서의 색상과 아이콘 | ○ |
 
-#### JavaScript Action `runs` Configuration
+#### JavaScript 액션 `runs` 설정
 
-For JavaScript actions, the `runs` section needs:
+JavaScript 액션의 경우 `runs` 섹션에 다음이 필요합니다:
 
-- **`using`**: Which Node.js version to use
-- **`main`**: The main JavaScript file to run
+- **`using`**: 사용할 Node.js 버전
+- **`main`**: 실행할 메인 JavaScript 파일
 
 > [!TIP]
-> For complete details on all available metadata parameters, optional fields, and advanced configurations, see the official [GitHub Actions metadata syntax documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax).
+> 사용 가능한 모든 메타데이터 매개변수, 선택적 필드 및 고급 설정에 대한 자세한 내용은 공식 [GitHub Actions 메타데이터 구문 문서](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax)를 참고하세요.
 
 ---
 
-### ⌨️ Activity: Create Metadata File
+### ⌨️ 활동: 메타데이터 파일 생성
 
-1. Create `action.yml` at the repository root (same level as `package.json`).
+1. 저장소 루트(`package.json`과 같은 레벨)에 `action.yml`을 생성합니다.
 
    ```yaml
    name: "Joke Action"
@@ -57,7 +57,7 @@ For JavaScript actions, the `runs` section needs:
      main: dist/index.js
    ```
 
-1. Commit and push the action metadata file to the `main` branch:
+1. 액션 메타데이터 파일을 `main` 브랜치에 커밋하고 푸시합니다:
 
    ```sh
    git add action.yml
@@ -65,4 +65,4 @@ For JavaScript actions, the `runs` section needs:
    git push
    ```
 
-1. With the changes pushed to GitHub, Mona will check your work and share the next steps.
+1. 변경사항이 GitHub에 푸시되면 Mona가 작업을 검토하고 다음 단계를 안내합니다.
