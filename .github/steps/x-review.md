@@ -16,7 +16,7 @@ _축하합니다, 이 실습을 완료하고 JavaScript GitHub Actions 작성 �
 ### 다음 단계
 
 - 다른 [GitHub Skills 실습](https://learn.github.com/skills)도 확인해 보세요.
-  - 이 실습의 후속 과정을 시도해 보세요: [AI 기반 Actions 만들기](https://github.com/skills/create-ai-powered-actions)
+  - 이 실습의 후속 과정을 시도해 보세요: [AI 기반 Actions 만들기](https://github.com/skills-kr/create-ai-powered-actions)
 
 - 다른 저장소에서 Dad Jokes 액션을 사용하여 워크플로우에 유머를 더해 보세요!
 
